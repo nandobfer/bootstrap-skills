@@ -24,5 +24,6 @@ export interface IntegrationConfigMap extends AiIntegrationConfigMap {
     perfix: Record<string, never>
     tema: Record<string, never>
     termos: Record<string, never>
+    landing: Record<string, never>
     engramind: { baseUrl?: string; publicAppUrl?: string; appToken?: string; webhookSecret?: string; agentToken?: string }
 }

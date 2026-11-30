@@ -3,6 +3,7 @@ import { Types } from "mongoose"
 import { dbConnect } from "@/lib/db"
 import { LegalVersion } from "@/lib/db/models/LegalVersion"
 import { User, type IUser } from "@/lib/db/models/User"
+import { userDisplayNames } from "@/features/users/server/display-names"
 import { resetLegalVersionCache } from "./current"
 
 /**
@@ -46,17 +47,9 @@ export const legalStore: LegalStore = {
     },
 }
 
-async function publisherNames(ids: string[]): Promise<Map<string, string>> {
-    const valid = [...new Set(ids)].filter((id) => Types.ObjectId.isValid(id))
-    if (!valid.length) return new Map()
-    await dbConnect()
-    const users = await User.find({ _id: { $in: valid } }).select({ nome: 1 }).lean<IUser[]>()
-    return new Map(users.map((user) => [String(user._id), user.nome]))
-}
-
 export const TERMOS_MODULE_OPTIONS: TermosServerOptions = {
     store: legalStore,
-    publisherNames,
+    publisherNames: userDisplayNames,
     onPublished: () => resetLegalVersionCache(),
     auditEntity: "Termos",
     acceptAuditEntity: "Usuario",

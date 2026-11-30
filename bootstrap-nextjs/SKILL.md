@@ -1,6 +1,6 @@
 ---
 name: bootstrap-nextjs
-description: Cria um app Next.js novo a partir do template desta skill (Next 16 + React 19 + TypeScript estrito, Tailwind 4 + shadcn no design do Opex, tema escuro com a primária da integração Tema, MongoDB/Mongoose, Auth.js v5 com e-mail+senha e Google, usuários e perfis do Perfix, auditoria, Pusher, Vitest) já ligado à central `@nandobfer/integracoes` com os módulos auth, perfix, tema, termos, pusher, smtp, storage-s3, gotenberg, internal-api, crons, ia (com fx-ptax e models-dev), engramind e exa. Use quando pedirem para criar, iniciar ou fazer bootstrap de um projeto/app Next.js, ou quando o bootstrap de projeto escolher a stack Next.js.
+description: Cria um app Next.js novo a partir do template desta skill (Next 16 + React 19 + TypeScript estrito, Tailwind 4 + shadcn no design do Opex, tema escuro com a primária da integração Tema, MongoDB/Mongoose, Auth.js v5 com e-mail+senha e Google, usuários e perfis do Perfix, auditoria, Pusher, Vitest) já ligado à central `@nandobfer/integracoes` com os módulos auth, perfix, tema, termos, landing, pusher, smtp, storage-s3, gotenberg, internal-api, crons, ia (com fx-ptax e models-dev), engramind e exa. Use quando pedirem para criar, iniciar ou fazer bootstrap de um projeto/app Next.js, ou quando o bootstrap de projeto escolher a stack Next.js.
 ---
 
 # Bootstrap Next.js — app novo com a central de integrações
@@ -25,16 +25,17 @@ Não use para: projetos não Next (API pura, CLI, Rust...), para mexer em app ex
 | Login | Auth.js v5, sessão JWT, `src/proxy.ts` (antigo middleware) com `PUBLIC_ROUTE_PATTERNS`; e-mail+senha (bcrypt) e Google, ligados/desligados na integração **Autenticação**; "Sair" encerra todas as sessões (`sessionVersion`) |
 | Contas | **Primeira conta vira Administrador** (perfil com `*`). Depois, o cadastro só abre com perfil padrão (Integrações › Perfix) **e** termos publicados |
 | Permissões | Perfix: catálogo em `src/lib/permissions/catalog.ts`, perfis em `roles`, guardas `withAuthRoute({ permission })` (API) e `requirePagePermission` (páginas → `forbidden.tsx`), menu filtrado, `usePermissions`/`Can` |
+| Landing | Integração **Landing Page** (`@nandobfer/integracoes/landing`): `/` com topo, início, recursos, como funciona, convite final e rodapé, textos/ordem/visibilidade das seções e a rede de partículas publicados em versões imutáveis (`landing_versions`), rascunho, histórico e restaurar na central; conteúdo de fábrica em `src/features/landing/content.ts` (sem banco, vale ele) |
 | Termos | Integração **Termos**: `/termos` e `/privacidade` públicas, aceite obrigatório da versão vigente (tela de aceite no layout, 403 `TERMS_ACCEPTANCE_REQUIRED` nas APIs, canais do Pusher negados) |
 | Telas | `/` (apresentação), `/sign-in`, `/sign-up`, `/inicio`, `/integracoes/**` (central inteira), `/administracao/{usuarios,perfis,auditoria}` |
 | APIs | `/api/health`, `/api/openapi.json` + `/api/docs` (API interna por token `mt_sys_…`, `/api/v1/whoami`), `/api/pusher/auth`, `/api/routines/scheduler-tick`, `/api/engramind/webhook`, catch-alls `/api/{integrations,ai,opencode,command-code}` |
 | Rotinas | Agendador interno no `instrumentation.ts` (sem fila/Redis); `APP_PREVIEW=1` desliga |
 | Engramind | App consumidor: configuração automática cria o agente `<slug>/assistente`, o canal `<slug>/global`, o token do agente e o webhook; fila de pendências + rotina; aba Memórias só leitura. **Nenhum agente de IA** vem pronto |
 | IA | Hub "Provedores de IA" e "Agentes" (vazio até o app ter agentes), custos (PTAX, models.dev) |
-| Testes | Vitest 5 (`node` padrão, `happy-dom` por arquivo), 33 testes das amarrações (registro, autorização da central, proxy, canais, contas, menu, tema, tela de entrada) |
+| Testes | Vitest 5 (`node` padrão, `happy-dom` por arquivo), 42 testes das amarrações (registro, autorização da central, proxy, canais, contas, menu, tema, landing, tela de entrada e página de apresentação) |
 
-Fora por padrão: multiempresa (`companyId`, `[slug]`, "visualizar como"), `github`, `pagamentos`, agentes de IA, landing
-editável (ver "Módulos novos da lib").
+Fora por padrão: multiempresa (`companyId`, `[slug]`, "visualizar como"), `github`, `pagamentos`, `planos`, `guias` e
+agentes de IA (ver "Módulos novos da lib").
 
 ## Passo a passo
 
@@ -52,6 +53,7 @@ cd "$DEST" && git init -b main
 
 | Onde | O quê |
 |---|---|
+| `src/features/landing/content.ts` | conteúdo de fábrica da página de apresentação (textos do produto) |
 | `src/lib/app.ts` | `APP_NAME`, `APP_DESCRIPTION`, `APP_SLUG` (minúsculo, sem espaço: vira app do Engramind, `User-Agent`, prefixos), `APP_REPOSITORY_URL` |
 | `package.json` | `name` (= slug), `version` `0.1.0` |
 | `public/brand/logo.svg`, `icone.svg` | marca de fábrica (troque o texto "Meu App" do logo) |
@@ -79,6 +81,7 @@ Não rode `pnpm build` sem pedido. O Docker (Dockerfile, compose, banco/bucket d
    Autenticação (Google opcional; retorno `/api/auth/callback/google`), provedores de IA, Engramind (URL, URL pública
    do app, token **`kind: app`** do app `<slug>` emitido no gestor) → "Configuração automática".
 3. Termos: publicar a primeira versão. Perfix: escolher o perfil padrão (ex.: Membro) para abrir o cadastro.
+4. Landing Page: revisar os textos e publicar a primeira versão (sem publicação, vale o conteúdo de fábrica).
 
 ## Regras ao estender o app
 
@@ -104,10 +107,13 @@ A biblioteca `@nandobfer/integracoes` continua recebendo módulos extraídos do 
 vez de código próprio** quando ele existir na versão instalada:
 
 - **Tema**: já vem da lib (`temaIntegration`/`temaServer`/`temaClient`); o app injeta só `features/theme/server/module.ts`.
-- **Landing page, Planos e Guias** (0.9.0, em desenvolvimento): quando publicados, troque o `src/app/page.tsx`
-  estático pelo módulo `landing` (`landingIntegration`, `landingServer({ store, contentSchema, ... })`,
-  `landingClient({ Fields, Preview, ... })`, leitura pública com `getCurrentLandingContent()`), seguindo
-  `docs/planos-landing-guias.md` da lib. Planos e Guias só entram se o projeto pedir.
+- **Landing page** (0.9.0): já vem da lib. O app injeta o schema do conteúdo (`features/landing/schemas.ts`), o
+  conteúdo de fábrica, o armazenamento (`features/landing/server/module.ts`), os campos do rascunho e a prévia
+  (`features/landing/components/editor/`); a página pública (`features/landing/components/`) lê a vigente por
+  `getPublicLandingContent()`. Seção nova na página: campo no schema + conteúdo de fábrica + aba em
+  `editor/landing-form.ts`/`LandingTabFields.tsx` + id em `LANDING_SECTION_IDS` + componente em `LandingPage.tsx`.
+- **Planos e Guias** (0.9.0): só se o projeto pedir, seguindo `docs/planos-landing-guias.md` da lib (o app injeta o
+  armazenamento, os schemas e as telas, como na Landing).
 - Antes de atualizar a lib: `CHANGELOG.md` e `docs/` da tag nova; atualize `github:nandobfer/integracoes#vX.Y.Z` e rode
   typecheck + testes.
 

@@ -9,6 +9,7 @@ import { engramindClient } from "@nandobfer/integracoes/engramind/react"
 import { exaClient } from "@nandobfer/integracoes/exa/react"
 import { aiClientAdapters } from "@nandobfer/integracoes/ia/react"
 import { internalApiClient } from "@nandobfer/integracoes/internal-api/react"
+import { landingClient } from "@nandobfer/integracoes/landing/react"
 import { perfixClient } from "@nandobfer/integracoes/perfix/react"
 import { temaClient } from "@nandobfer/integracoes/tema/react"
 import { termosClient } from "@nandobfer/integracoes/termos/react"
@@ -21,6 +22,10 @@ import { appChannel } from "@/lib/pusher/channel-names"
 import { useRealtimeConnection } from "@/lib/pusher/useRealtimeConnection"
 import { DEFAULT_PRIMARY, THEME_ASSET_INFO } from "@/lib/theme/assets"
 import { AGENT_NAME } from "@/features/engramind/constants"
+import { DEFAULT_LANDING_CONTENT } from "@/features/landing/content"
+import { landingContentSchema, landingPublishSchema } from "@/features/landing/schemas"
+import { LandingFields } from "@/features/landing/components/editor/LandingFields"
+import { LandingPreview } from "@/features/landing/components/editor/LandingPreview"
 import { ApiTokensCard } from "@/features/integrations/components/internal-api/ApiTokensCard"
 import { integrationsRegistry } from "./definitions"
 
@@ -41,6 +46,7 @@ function clientAdapters(onThemeSaved: () => void): readonly IntegrationClientAda
         perfixClient(),
         temaClient({ defaultPrimary: DEFAULT_PRIMARY, assets: THEME_ASSET_INFO, onSaved: onThemeSaved }),
         termosClient(),
+        landingClient({ publishSchema: landingPublishSchema, contentSchema: landingContentSchema, defaultContent: DEFAULT_LANDING_CONTENT, Fields: LandingFields, Preview: LandingPreview }),
         internalApiClient({ cards: ApiTokensCard }),
         cronsClient(),
         ...aiClientAdapters(),

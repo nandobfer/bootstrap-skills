@@ -48,8 +48,8 @@ importers:
         specifier: ^5.2.2
         version: 5.9.2(@standard-schema/spec@1.1.0)(effect@4.0.0-rc.112)(react-hook-form@7.92.0(@types/react@19.3.3)(react@19.2.3))(zod@4.6.7)
       '@nandobfer/integracoes':
-        specifier: github:nandobfer/integracoes#v0.8.3
-        version: https://codeload.github.com/nandobfer/integracoes/tar.gz/7109c914c5d246c479e9b49746f708bba6c7d9b3(1436472dc3b8d23a432323252a824248)
+        specifier: github:nandobfer/integracoes#v0.9.0
+        version: https://codeload.github.com/nandobfer/integracoes/tar.gz/09a535360c246c5c6c4b50d527c0e621e598d9bf(1436472dc3b8d23a432323252a824248)
       '@nandobfer/perfix':
         specifier: github:nandobfer/Perfix#2ceef0948fcbc99f6943589048b365665912def8
         version: https://codeload.github.com/nandobfer/Perfix/tar.gz/2ceef0948fcbc99f6943589048b365665912def8(react@19.2.3)
@@ -1064,9 +1064,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@nandobfer/integracoes@https://codeload.github.com/nandobfer/integracoes/tar.gz/7109c914c5d246c479e9b49746f708bba6c7d9b3':
-    resolution: {gitHosted: true, tarball: https://codeload.github.com/nandobfer/integracoes/tar.gz/7109c914c5d246c479e9b49746f708bba6c7d9b3}
-    version: 0.8.3
+  '@nandobfer/integracoes@https://codeload.github.com/nandobfer/integracoes/tar.gz/09a535360c246c5c6c4b50d527c0e621e598d9bf':
+    resolution: {gitHosted: true, tarball: https://codeload.github.com/nandobfer/integracoes/tar.gz/09a535360c246c5c6c4b50d527c0e621e598d9bf}
+    version: 0.9.0
     engines: {node: '>=20'}
     peerDependencies:
       '@ai-sdk/anthropic': '>=4.0.82'
@@ -5968,7 +5968,7 @@ snapshots:
   '@msgpackr-extract/msgpackr-extract-win32-x64@3.0.7':
     optional: true
 
-  '@nandobfer/integracoes@https://codeload.github.com/nandobfer/integracoes/tar.gz/7109c914c5d246c479e9b49746f708bba6c7d9b3(1436472dc3b8d23a432323252a824248)':
+  '@nandobfer/integracoes@https://codeload.github.com/nandobfer/integracoes/tar.gz/09a535360c246c5c6c4b50d527c0e621e598d9bf(1436472dc3b8d23a432323252a824248)':
     dependencies:
       class-variance-authority: 0.7.1
       clsx: 2.1.1

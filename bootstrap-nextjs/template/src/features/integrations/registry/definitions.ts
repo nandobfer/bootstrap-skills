@@ -6,6 +6,7 @@ import { exaIntegration } from "@nandobfer/integracoes/exa"
 import { gotenbergIntegration } from "@nandobfer/integracoes/gotenberg"
 import { aiCostIntegrations, aiIntegrationList, configureIa } from "@nandobfer/integracoes/ia"
 import { internalApiIntegration } from "@nandobfer/integracoes/internal-api"
+import { landingIntegration } from "@nandobfer/integracoes/landing"
 import { perfixIntegration } from "@nandobfer/integracoes/perfix"
 import { pusherIntegration } from "@nandobfer/integracoes/pusher"
 import { smtpIntegration } from "@nandobfer/integracoes/smtp"
@@ -35,6 +36,7 @@ export const APP_INTEGRATIONS: readonly IntegrationDefinition[] = [
     perfixIntegration(),
     temaIntegration(),
     termosIntegration(),
+    landingIntegration(),
     pusherIntegration(),
     smtpIntegration({ fromPlaceholder: `${APP_NAME} <nao-responda@exemplo.com>` }),
     storageS3Integration(),

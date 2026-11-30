@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import { integrationsRegistry } from "@/features/integrations/registry/definitions"
 import { APP_SERVER_ADAPTERS } from "@/features/integrations/registry/server"
 
-const REQUIRED = ["auth", "perfix", "tema", "termos", "pusher", "smtp", "storage_s3", "gotenberg", "internal_api", "crons", "ai_providers", "ai", "engramind", "exa", "fx_ptax", "models_dev"]
+const REQUIRED = ["auth", "perfix", "tema", "termos", "landing", "pusher", "smtp", "storage_s3", "gotenberg", "internal_api", "crons", "ai_providers", "ai", "engramind", "exa", "fx_ptax", "models_dev"]
 
 describe("registro das integrações do app", () => {
     it("tem todos os módulos do bootstrap", () => {
