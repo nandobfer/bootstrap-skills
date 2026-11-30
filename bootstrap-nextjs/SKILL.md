@@ -32,7 +32,7 @@ Não use para: projetos não Next (API pura, CLI, Rust...), para mexer em app ex
 | Rotinas | Agendador interno no `instrumentation.ts` (sem fila/Redis); `APP_PREVIEW=1` desliga |
 | Engramind | App consumidor: configuração automática cria o agente `<slug>/assistente`, o canal `<slug>/global`, o token do agente e o webhook; fila de pendências + rotina; aba Memórias só leitura. **Nenhum agente de IA** vem pronto |
 | IA | Hub "Provedores de IA" e "Agentes" (vazio até o app ter agentes), custos (PTAX, models.dev) |
-| Testes | Vitest 5 (`node` padrão, `happy-dom` por arquivo), 43 testes das amarrações (registro, autorização da central, proxy, canais, contas, menu, paleta e logos do tema, landing, tela de entrada e página de apresentação) |
+| Testes | Vitest 5 (`node` padrão, `happy-dom` por arquivo), 50 testes das amarrações (registro, autorização da central, proxy, canais, contas, menu, paleta, logos e upload de arquivos do tema, cliente HTTP, landing, tela de entrada e página de apresentação) |
 
 Fora por padrão: multiempresa (`companyId`, `[slug]`, "visualizar como"), `github`, `pagamentos`, `planos`, `guias` e
 agentes de IA (ver "Módulos novos da lib").
@@ -97,6 +97,8 @@ Não rode `pnpm build` sem pedido. O Docker (Dockerfile, compose, banco/bucket d
   `features/public-api/openapi/spec.ts` no mesmo commit.
 - **Tempo real**: evento só do servidor (`publishAppEvent`) depois de gravar e auditar; canal novo exige regra em
   `src/lib/pusher/channel-auth.ts`.
+- Cliente HTTP (`src/lib/api.ts`) sem `Content-Type` fixo: com `application/json` na instância, o axios converte
+  `FormData` em JSON e todo upload perde o arquivo (ex.: logos do Tema caindo em `MISSING_FILE`).
 - Mutação relevante: `recordAudit` (sem segredos) + Pino. Textos ao usuário em pt-BR.
 - **Cores só por tokens do Tema** (`bg-background`, `bg-card`, `text-muted-foreground`, `bg-primary`, `text-primary-text`,
   `bg-primary-subtle`, `bg-panel`...), que valem nos dois modos. Transparência: `bg-primary/15` ou

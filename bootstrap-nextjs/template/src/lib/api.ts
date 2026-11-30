@@ -5,12 +5,13 @@ import type { ApiResponse } from "@/lib/types/api"
 /**
  * Cliente HTTP do navegador. `baseURL` é `/api` (com o subcaminho público, se houver): chame os
  * endpoints SEM prefixar `/api` (`api.get('/acme/campaigns')`).
+ *
+ * Sem `Content-Type` fixo: o axios já manda `application/json` para objetos, e um `FormData` precisa sair como
+ * multipart (o navegador monta o boundary). Com `application/json` fixo, o axios converte o `FormData` em JSON e o
+ * arquivo some (`{"file":{}}`), quebrando todo upload (ex.: logos do Tema).
  */
 const api: AxiosInstance = axios.create({
     baseURL: withBasePath("/api"),
-    headers: {
-        "Content-Type": "application/json",
-    },
 })
 
 export default api
