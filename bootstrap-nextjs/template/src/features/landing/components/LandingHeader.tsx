@@ -5,9 +5,10 @@ import Link from "next/link"
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion"
 import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { APP_NAME } from "@/lib/app"
-import { withBasePath } from "@/lib/base-path"
+import { ThemeModeToggle } from "@nandobfer/integracoes/tema/react"
+import type { ThemeLogos } from "@/lib/theme/assets"
 import { cn } from "@/lib/utils"
+import { ThemeLogo } from "@/features/theme/components/ThemeLogo"
 import type { LandingNavItem } from "../utils/landing-sections"
 import type { LandingCtas } from "../utils/landing-cta"
 import { LandingCtaButtons } from "./LandingCtaButtons"
@@ -20,7 +21,7 @@ const MOBILE_MENU_MAX_HEIGHT = "calc(100dvh - 4rem - env(safe-area-inset-top, 0p
  * Topo fixo: transparente sobre o início e com fundo ao rolar. Âncoras das seções visíveis (na ordem publicada) e os
  * botões da sessão; no celular, um menu que fecha ao escolher um destino.
  */
-export function LandingHeader({ ctas, nav, logoUrl }: { ctas: LandingCtas; nav: LandingNavItem[]; logoUrl: string }) {
+export function LandingHeader({ ctas, nav, logos }: { ctas: LandingCtas; nav: LandingNavItem[]; logos: ThemeLogos }) {
     const { scrollY } = useScroll()
     const [scrolled, setScrolled] = useState(false)
     const [open, setOpen] = useState(false)
@@ -34,8 +35,7 @@ export function LandingHeader({ ctas, nav, logoUrl }: { ctas: LandingCtas; nav: 
         >
             <div className={cn(LANDING_CONTAINER, "flex h-16 items-center justify-between gap-6")}>
                 <Link href="/" onClick={close} className="shrink-0">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- logo do Tema (arquivo enviado ou padrão de fábrica). */}
-                    <img src={withBasePath(logoUrl)} alt={APP_NAME} className="h-8 w-auto" />
+                    <ThemeLogo logos={logos} className="h-8" />
                 </Link>
                 <nav aria-label="Seções" className="hidden items-center gap-8 md:flex">
                     {nav.map((item) => (
@@ -44,10 +44,16 @@ export function LandingHeader({ ctas, nav, logoUrl }: { ctas: LandingCtas; nav: 
                         </a>
                     ))}
                 </nav>
-                <LandingCtaButtons ctas={ctas} size="default" className="hidden md:flex" />
-                <Button type="button" variant="ghost" size="icon" className="md:hidden" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="landing-mobile-menu" onClick={() => setOpen(!open)}>
+                <div className="hidden items-center gap-2 md:flex">
+                    <ThemeModeToggle />
+                    <LandingCtaButtons ctas={ctas} size="default" />
+                </div>
+                <div className="flex items-center gap-1 md:hidden">
+                    <ThemeModeToggle />
+                    <Button type="button" variant="ghost" size="icon" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="landing-mobile-menu" onClick={() => setOpen(!open)}>
                     {open ? <X aria-hidden className="h-5 w-5" /> : <Menu aria-hidden className="h-5 w-5" />}
-                </Button>
+                    </Button>
+                </div>
             </div>
             <AnimatePresence initial={false}>
                 {open && (

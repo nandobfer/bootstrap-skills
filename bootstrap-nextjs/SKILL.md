@@ -1,6 +1,6 @@
 ---
 name: bootstrap-nextjs
-description: Cria um app Next.js novo a partir do template desta skill (Next 16 + React 19 + TypeScript estrito, Tailwind 4 + shadcn no design do Opex, tema escuro com a primária da integração Tema, MongoDB/Mongoose, Auth.js v5 com e-mail+senha e Google, usuários e perfis do Perfix, auditoria, Pusher, Vitest) já ligado à central `@nandobfer/integracoes` com os módulos auth, perfix, tema, termos, landing, pusher, smtp, storage-s3, gotenberg, internal-api, crons, ia (com fx-ptax e models-dev), engramind e exa. Use quando pedirem para criar, iniciar ou fazer bootstrap de um projeto/app Next.js, ou quando o bootstrap de projeto escolher a stack Next.js.
+description: Cria um app Next.js novo a partir do template desta skill (Next 16 + React 19 + TypeScript estrito, Tailwind 4 + shadcn no design do Opex, cores derivadas da primária pelo módulo Tema com modos Claro/Escuro, MongoDB/Mongoose, Auth.js v5 com e-mail+senha e Google, usuários e perfis do Perfix, auditoria, Pusher, Vitest) já ligado à central `@nandobfer/integracoes` com os módulos auth, perfix, tema, termos, landing, pusher, smtp, storage-s3, gotenberg, internal-api, crons, ia (com fx-ptax e models-dev), engramind e exa. Use quando pedirem para criar, iniciar ou fazer bootstrap de um projeto/app Next.js, ou quando o bootstrap de projeto escolher a stack Next.js.
 ---
 
 # Bootstrap Next.js — app novo com a central de integrações
@@ -20,8 +20,8 @@ Não use para: projetos não Next (API pura, CLI, Rust...), para mexer em app ex
 | Área | Conteúdo |
 |---|---|
 | Base | Next 16.4 (Turbopack no dev, `next build --webpack` no build), React 19, TS estrito, `output: "standalone"`, `basePath` opcional |
-| Design | Kit do Opex: `src/components/{ui,list,motion,feedback,form-page,wizard}`, casca com rail lateral (`src/features/layout`), tema escuro por tokens HSL (`globals.css`), Framer Motion, sonner, lucide |
-| Tema | Integração **Tema** da lib: cor primária (aplicada no layout raiz por `themeCss`) e logo/ícone em Storage S3 (`/api/tema/assets/{logo,icone}`, padrão de fábrica em `public/brand/`) |
+| Design | Kit do Opex: `src/components/{ui,list,motion,feedback,form-page,wizard}`, casca com rail lateral (`src/features/layout`), cores só por tokens do Tema (`globals.css` liga ao Tailwind), Framer Motion, sonner, lucide |
+| Tema | Integração **Tema** da lib (≥ 0.11): a paleta inteira sai da primária (`deriveTheme`; marca com contraste 4,5:1, neutros na matiz dela, gráficos), injetada no layout raiz (`features/theme/palette.ts`: `THEME_BRIDGE_CSS` + `themeCss`); modos **Claro/Escuro** por pessoa (cookie `tema-modo`, `ThemeModeToggle` no menu, na apresentação e nas telas de entrada; Escuro de fábrica); logo, logo para fundo claro e ícone em Storage S3 (`/api/tema/assets/{logo,logoClaro,icone}`, padrão de fábrica em `public/brand/`, `ThemeLogo`) |
 | Login | Auth.js v5, sessão JWT, `src/proxy.ts` (antigo middleware) com `PUBLIC_ROUTE_PATTERNS`; e-mail+senha (bcrypt) e Google, ligados/desligados na integração **Autenticação**; "Sair" encerra todas as sessões (`sessionVersion`) |
 | Contas | **Primeira conta vira Administrador** (perfil com `*`). Depois, o cadastro só abre com perfil padrão (Integrações › Perfix) **e** termos publicados |
 | Permissões | Perfix: catálogo em `src/lib/permissions/catalog.ts`, perfis em `roles`, guardas `withAuthRoute({ permission })` (API) e `requirePagePermission` (páginas → `forbidden.tsx`), menu filtrado, `usePermissions`/`Can` |
@@ -32,7 +32,7 @@ Não use para: projetos não Next (API pura, CLI, Rust...), para mexer em app ex
 | Rotinas | Agendador interno no `instrumentation.ts` (sem fila/Redis); `APP_PREVIEW=1` desliga |
 | Engramind | App consumidor: configuração automática cria o agente `<slug>/assistente`, o canal `<slug>/global`, o token do agente e o webhook; fila de pendências + rotina; aba Memórias só leitura. **Nenhum agente de IA** vem pronto |
 | IA | Hub "Provedores de IA" e "Agentes" (vazio até o app ter agentes), custos (PTAX, models.dev) |
-| Testes | Vitest 5 (`node` padrão, `happy-dom` por arquivo), 42 testes das amarrações (registro, autorização da central, proxy, canais, contas, menu, tema, landing, tela de entrada e página de apresentação) |
+| Testes | Vitest 5 (`node` padrão, `happy-dom` por arquivo), 43 testes das amarrações (registro, autorização da central, proxy, canais, contas, menu, paleta e logos do tema, landing, tela de entrada e página de apresentação) |
 
 Fora por padrão: multiempresa (`companyId`, `[slug]`, "visualizar como"), `github`, `pagamentos`, `planos`, `guias` e
 agentes de IA (ver "Módulos novos da lib").
@@ -56,8 +56,8 @@ cd "$DEST" && git init -b main
 | `src/features/landing/content.ts` | conteúdo de fábrica da página de apresentação (textos do produto) |
 | `src/lib/app.ts` | `APP_NAME`, `APP_DESCRIPTION`, `APP_SLUG` (minúsculo, sem espaço: vira app do Engramind, `User-Agent`, prefixos), `APP_REPOSITORY_URL` |
 | `package.json` | `name` (= slug), `version` `0.1.0` |
-| `public/brand/logo.svg`, `icone.svg` | marca de fábrica (troque o texto "Meu App" do logo) |
-| `src/app/globals.css` | só se o projeto pedir outra primária de fábrica: `--primary`, `--ring`, `--sidebar-primary`, `--chart-1`; e `DEFAULT_PRIMARY` em `src/lib/theme/assets.ts` |
+| `public/brand/logo.svg`, `logo-claro.svg`, `icone.svg` | marca de fábrica (troque o texto "Meu App" dos logos; o claro tem o texto escuro) |
+| `src/lib/theme/assets.ts` | `DEFAULT_PRIMARY` (`#8000FF`), só se o projeto pedir outra primária de fábrica: todas as cores saem dela |
 | `.env.example` | `APP_SERVICE_NAME`, banco `MONGODB_URI` com o slug, porta |
 
 Confira com `grep -rn "Meu App\|meuapp" --exclude-dir=node_modules .` que nada ficou para trás.
@@ -97,7 +97,11 @@ Não rode `pnpm build` sem pedido. O Docker (Dockerfile, compose, banco/bucket d
   `features/public-api/openapi/spec.ts` no mesmo commit.
 - **Tempo real**: evento só do servidor (`publishAppEvent`) depois de gravar e auditar; canal novo exige regra em
   `src/lib/pusher/channel-auth.ts`.
-- Mutação relevante: `recordAudit` (sem segredos) + Pino. Textos ao usuário em pt-BR. Cores só por tokens.
+- Mutação relevante: `recordAudit` (sem segredos) + Pino. Textos ao usuário em pt-BR.
+- **Cores só por tokens do Tema** (`bg-background`, `bg-card`, `text-muted-foreground`, `bg-primary`, `text-primary-text`,
+  `bg-primary-subtle`, `bg-panel`...), que valem nos dois modos. Transparência: `bg-primary/15` ou
+  `color-mix(in_oklab,var(--primary)_18%,transparent)`; nunca `hsl(var(--x))` nem hex na interface. Cor fixa só com par
+  `dark:` (a variante segue `data-theme`). Confira toda tela nova nos dois modos.
 - Componente de lib sem `"use client"` (ex.: `@nandobfer/perfix/react`) entra por um wrapper cliente
   (`AppPermissionsProvider`), nunca direto num Server Component.
 
@@ -106,7 +110,7 @@ Não rode `pnpm build` sem pedido. O Docker (Dockerfile, compose, banco/bucket d
 A biblioteca `@nandobfer/integracoes` continua recebendo módulos extraídos do Zaturno. **Use sempre o módulo da lib em
 vez de código próprio** quando ele existir na versão instalada:
 
-- **Tema**: já vem da lib (`temaIntegration`/`temaServer`/`temaClient`); o app injeta só `features/theme/server/module.ts`.
+- **Tema**: já vem da lib (`temaIntegration`/`temaServer`/`temaClient`, paleta derivada e modos, `docs/tema-derivado.md`); o app injeta só o armazenamento (`features/theme/server/module.ts`) e aplica a paleta no layout raiz.
 - **Landing page** (0.9.0): já vem da lib. O app injeta o schema do conteúdo (`features/landing/schemas.ts`), o
   conteúdo de fábrica, o armazenamento (`features/landing/server/module.ts`), os campos do rascunho e a prévia
   (`features/landing/components/editor/`); a página pública (`features/landing/components/`) lê a vigente por
@@ -121,6 +125,7 @@ vez de código próprio** quando ele existir na versão instalada:
 
 - [ ] Template copiado sem `node_modules`, `.next` e `.env`; `git init`.
 - [ ] `src/lib/app.ts`, `package.json`, `public/brand/*` e `.env.example` com o nome do projeto; nenhum "Meu App"/"meuapp".
+- [ ] Telas novas conferidas nos modos Claro e Escuro (só tokens do Tema, nada de `hsl(var(--x))`).
 - [ ] `pnpm install`; `npx tsc --noEmit`, `pnpm lint` e `npx vitest run` passando.
 - [ ] Nada além dos módulos listados (sem multiempresa, sem `github`/`pagamentos`, sem agentes) salvo pedido explícito.
 - [ ] Passos de primeiro acesso registrados para o dono (README/aicontext).

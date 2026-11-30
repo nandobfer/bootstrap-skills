@@ -4,6 +4,7 @@ import { useMemo, useState, type ComponentProps } from "react"
 import Particles, { ParticlesProvider, type ParticlesPluginRegistrar } from "@tsparticles/react"
 import { loadSlim } from "@tsparticles/slim"
 import { useReducedMotion } from "framer-motion"
+import { readThemeColor } from "@/features/theme/read-color"
 
 type ParticlesOptions = NonNullable<ComponentProps<typeof Particles>["options"]>
 
@@ -16,12 +17,6 @@ const registerPlugins: ParticlesPluginRegistrar = async (engine) => {
     await loadSlim(engine)
 }
 
-/** Cor primária do tema em `hsl(...)`, lida dos tokens CSS (nada hardcoded). Só no cliente. */
-function readPrimaryColor(): string | null {
-    if (typeof document === "undefined") return null
-    const value = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim()
-    return value ? `hsl(${value})` : null
-}
 
 /**
  * Fundo animado da tela de login: partículas conectadas por linhas (receita "links" do
@@ -35,7 +30,7 @@ function readPrimaryColor(): string | null {
 export function LoginParticleBackground() {
     const reducedMotion = useReducedMotion()
     const [colors] = useState<ThemeColors | null>(() => {
-        const primary = readPrimaryColor()
+        const primary = readThemeColor("--primary")
         return primary ? { primary } : null
     })
 

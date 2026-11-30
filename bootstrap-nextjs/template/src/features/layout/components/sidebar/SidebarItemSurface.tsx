@@ -40,7 +40,7 @@ export function SidebarItemSurface({ active, collapsed, reduceMotion, activeBar 
             {active && activeBar && (
                 <motion.span
                     layoutId={reduceMotion ? undefined : "sidebar-active-bar"}
-                    className="absolute bottom-1.5 left-0 top-1.5 w-[3px] rounded-r bg-primary shadow-[0_0_10px_hsl(var(--primary))]"
+                    className="absolute bottom-1.5 left-0 top-1.5 w-[3px] rounded-r bg-primary shadow-[0_0_10px_var(--primary)]"
                     data-testid="sidebar-active-bar"
                 />
             )}

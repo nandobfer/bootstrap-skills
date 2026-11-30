@@ -1,5 +1,6 @@
 "use client"
 
+import { ThemeModeToggle } from "@nandobfer/integracoes/tema/react"
 import { cn } from "@/lib/utils"
 import { LogoutButton } from "@/features/auth/components/LogoutButton"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -20,14 +21,15 @@ interface SidebarFooterProps {
 }
 
 /**
- * Rodapé do menu. No desktop (recolhido) mostra só o avatar da conta, que abre um popover com a ação
+ * Rodapé do menu, com a troca Claro/Escuro (integração Tema). No desktop (recolhido) mostra o avatar da conta, que abre um popover com a ação
  * **Sair** (`LogoutButton`, de `src/features/auth/`). Na gaveta (mobile, expandida) mantém a conta, a
  * versão e a ação "Sair" inline, como antes.
  */
 export function SidebarFooter({ collapsed, ownerName, version }: SidebarFooterProps) {
     if (collapsed) {
         return (
-            <div className="flex shrink-0 justify-center border-t border-sidebar-border p-2">
+            <div className="flex shrink-0 flex-col items-center gap-1 border-t border-sidebar-border p-2">
+                <ThemeModeToggle className="h-8 w-8 text-sidebar-foreground" />
                 <Popover>
                     <PopoverTrigger asChild>
                         <button
@@ -63,6 +65,7 @@ export function SidebarFooter({ collapsed, ownerName, version }: SidebarFooterPr
                     <span className="truncate text-xs font-semibold">{ownerName}</span>
                     {version && <span className="truncate text-[11px] opacity-70">v{version}</span>}
                 </span>
+                <ThemeModeToggle className="h-8 w-8 shrink-0 text-sidebar-foreground" />
             </div>
             <LogoutButton className="mt-1" />
         </div>

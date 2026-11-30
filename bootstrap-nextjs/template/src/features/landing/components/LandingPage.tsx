@@ -13,6 +13,7 @@ import { LandingHeader } from "./LandingHeader"
 import { LandingHero } from "./LandingHero"
 import { LandingSteps } from "./LandingSteps"
 import { LandingParticles } from "./particles/LandingParticles"
+import type { ThemeLogos } from "@/lib/theme/assets"
 
 export interface LandingPageProps {
     /** Há sessão: mostra "Acessar o app". Decidido no servidor. */
@@ -22,7 +23,7 @@ export interface LandingPageProps {
     /** Conteúdo vigente da integração "Landing Page" (ou o de fábrica), lido no servidor. */
     content: LandingContent
     /** Logo do Tema (arquivo enviado ou padrão de fábrica). */
-    logoUrl: string
+    logos: ThemeLogos
 }
 
 function MiddleSection({ id, content, ctas }: { id: LandingSectionId; content: LandingContent; ctas: LandingCtas }) {
@@ -37,7 +38,7 @@ function MiddleSection({ id, content, ctas }: { id: LandingSectionId; content: L
  * partículas. Os botões dependem só da sessão, lida no servidor. Rolagem suave das âncoras só aqui e sem movimento
  * reduzido.
  */
-export function LandingPage({ signedIn, signupOpen, content, logoUrl }: LandingPageProps) {
+export function LandingPage({ signedIn, signupOpen, content, logos }: LandingPageProps) {
     const reduced = useReducedMotion()
     useEffect(() => {
         if (reduced) return
@@ -52,16 +53,16 @@ export function LandingPage({ signedIn, signupOpen, content, logoUrl }: LandingP
     const ctas = landingCtas({ signedIn, signupOpen, labels: content.botoes })
     return (
         <div className="relative isolate min-h-screen w-full overflow-x-hidden bg-background text-foreground" data-testid="landing-page">
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[80vh] bg-[radial-gradient(ellipse_at_top,hsl(var(--primary)/0.22),transparent_60%)]" />
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[80vh] bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--primary)_22%,transparent),transparent_60%)]" />
             <LandingParticles id="landing-background-particles" variant="dust" layer="page" />
-            <LandingHeader ctas={ctas} nav={landingNavItems(content)} logoUrl={logoUrl} />
+            <LandingHeader ctas={ctas} nav={landingNavItems(content)} logos={logos} />
             <main className="relative">
                 <LandingHero ctas={ctas} content={content.inicio} network={content.particulas.redeNoInicio} />
                 {visibleLandingSections(content.secoes).map((id) => (
                     <MiddleSection key={id} id={id} content={content} ctas={ctas} />
                 ))}
             </main>
-            <LandingFooter signedIn={signedIn} tagline={content.rodape.frase} signInLabel={content.botoes.entrar} logoUrl={logoUrl} />
+            <LandingFooter signedIn={signedIn} tagline={content.rodape.frase} signInLabel={content.botoes.entrar} logos={logos} />
         </div>
     )
 }

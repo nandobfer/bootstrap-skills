@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { themeAssetUrl } from "@/lib/theme/assets"
+import { themeLogos } from "@/lib/theme/assets"
 import { AuthFrame } from "@/features/auth/components/AuthFrame"
 import { SignInForm } from "@/features/auth/components/SignInForm"
 import { signupStatus } from "@/features/auth/server/accounts"
@@ -15,7 +15,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
     const { callbackUrl, error } = await searchParams
     const [methods, signup, theme] = await Promise.all([getSignInMethods(), signupStatus(), getThemeState()])
     return (
-        <AuthFrame logoUrl={themeAssetUrl("logo", theme.versions)} subtitle="Entre para continuar">
+        <AuthFrame logos={themeLogos(theme.versions)} subtitle="Entre para continuar">
             <SignInForm callbackUrl={callbackUrl ?? null} initialError={signInErrorMessage(error)} methods={methods} signupOpen={signup.open} />
         </AuthFrame>
     )

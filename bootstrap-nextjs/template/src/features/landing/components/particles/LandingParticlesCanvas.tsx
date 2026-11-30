@@ -5,6 +5,7 @@ import Particles, { ParticlesProvider, type ParticlesPluginRegistrar } from "@ts
 import { loadSlim } from "@tsparticles/slim"
 import { useReducedMotion } from "framer-motion"
 import { cn } from "@/lib/utils"
+import { readThemeColor } from "@/features/theme/read-color"
 
 type ParticlesOptions = NonNullable<ComponentProps<typeof Particles>["options"]>
 
@@ -12,12 +13,6 @@ const registerPlugins: ParticlesPluginRegistrar = async (engine) => {
     await loadSlim(engine)
 }
 
-/** Cor primária do tema em `hsl(...)`, lida dos tokens CSS (nada hardcoded). Só no cliente. */
-function readPrimaryColor(): string | null {
-    if (typeof document === "undefined") return null
-    const value = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim()
-    return value ? `hsl(${value})` : null
-}
 
 function optionsFor(variant: "dust" | "constellation", color: string, reduced: boolean): ParticlesOptions {
     const base: ParticlesOptions = { fullScreen: { enable: false }, fpsLimit: 60, detectRetina: true, pauseOnBlur: true, pauseOnOutsideViewport: true }
@@ -55,7 +50,7 @@ function optionsFor(variant: "dust" | "constellation", color: string, reduced: b
  */
 export function LandingParticlesCanvas({ id, variant, layer = "section" }: { id: string; variant: "dust" | "constellation"; layer?: "page" | "section" }) {
     const reduced = useReducedMotion() === true
-    const [color] = useState(readPrimaryColor)
+    const [color] = useState(() => readThemeColor("--primary"))
     const options = useMemo(() => (color ? optionsFor(variant, color, reduced) : {}), [color, variant, reduced])
     if (!color) return null
     return (

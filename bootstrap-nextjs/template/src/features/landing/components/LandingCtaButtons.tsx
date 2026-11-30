@@ -11,7 +11,7 @@ import type { LandingCtas } from "../utils/landing-cta"
 export function LandingCtaButtons({ ctas, size = "lg", stack = false, onNavigate, className }: { ctas: LandingCtas; size?: "default" | "lg"; stack?: boolean; onNavigate?: () => void; className?: string }) {
     return (
         <div className={cn("flex gap-3", stack ? "flex-col" : "flex-col sm:flex-row sm:flex-wrap", className)}>
-            <Button asChild size={size} className={cn("shadow-[0_0_30px_-8px_hsl(var(--primary))] hover:brightness-110", stack && "w-full")}>
+            <Button asChild size={size} className={cn("shadow-[0_0_30px_-8px_var(--primary)] hover:brightness-110", stack && "w-full")}>
                 <Link href={ctas.primary.href} onClick={onNavigate}>
                     {ctas.primary.label}
                     <ArrowRight aria-hidden className="h-4 w-4" />

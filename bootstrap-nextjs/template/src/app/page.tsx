@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { auth } from "@/auth"
 import { APP_NAME } from "@/lib/app"
-import { themeAssetUrl } from "@/lib/theme/assets"
+import { themeLogos } from "@/lib/theme/assets"
 import { signupStatus } from "@/features/auth/server/accounts"
 import { LandingPage } from "@/features/landing/components/LandingPage"
 import { getPublicLandingContent } from "@/features/landing/server/content"
@@ -26,5 +26,5 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function HomePage() {
     const [content, session, signup, theme] = await Promise.all([getPublicLandingContent(), auth(), signupStatus().catch(() => ({ open: false })), getThemeState()])
-    return <LandingPage signedIn={Boolean(session?.user?.id)} signupOpen={signup.open} content={content} logoUrl={themeAssetUrl("logo", theme.versions)} />
+    return <LandingPage signedIn={Boolean(session?.user?.id)} signupOpen={signup.open} content={content} logos={themeLogos(theme.versions)} />
 }

@@ -4,50 +4,55 @@
 /* Central de integrações (@nandobfer/integracoes): lista, páginas, campos, rotinas, logs e módulos. */
 @source "../../node_modules/@nandobfer/integracoes/dist";
 
-/* Dark mode apenas por classe (ignora prefers-color-scheme). */
-@variant dark (&:where(.dark, .dark *));
+/* Variante `dark:` pelo modo da pessoa (`data-theme` no <html>, integração Tema), nunca pelo sistema. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
- * Tokens que dependem de variáveis em tempo de execução ficam em `@theme inline`: as classes
- * (`bg-primary`, `bg-sidebar`...) usam `hsl(var(--primary))` direto, então sobrescrever `--primary`
- * num contêiner vale para tudo dentro dele.
+ * Cores do Tema (`@nandobfer/integracoes/tema`): o layout raiz injeta `THEME_BRIDGE_CSS` + `themeCss(deriveTheme(...))`,
+ * que definem os tokens abaixo como cores completas (os dois modos por `light-dark()`), todos derivados da primária
+ * salva. Aqui só se ligam ao Tailwind (`bg-primary`, `bg-primary/15`...). Nada de `var(--x))`.
  */
 @theme inline {
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
 
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
 
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
 
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
 
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
 
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
 
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
 
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-text: var(--primary-text);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-panel: var(--panel);
+  --color-panel-glow: var(--panel-glow);
 
-  /* Sidebar (tema escuro, destaque na primária). */
-  --color-sidebar: hsl(var(--sidebar));
-  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
-  --color-sidebar-primary: hsl(var(--sidebar-primary));
-  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
-  --color-sidebar-accent: hsl(var(--sidebar-accent));
-  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
-  --color-sidebar-border: hsl(var(--sidebar-border));
+  /* Menu lateral (destaque na primária). */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
 
   /* Formatação do markdown. */
   --color-md-heading: var(--md-heading);
@@ -106,47 +111,10 @@
 
 @layer base {
   /*
-   * Tema ESCURO fixo do app, com cor primária de fábrica #8000FF (270 100% 50%). O app não tem tema claro:
-   * `:root` e `.dark` usam os mesmos valores (a classe `dark` fica no <html> para as variantes
-   * `dark:` dos componentes copiados). A primária salva na integração Tema sobrescreve `--primary`,
-   * `--ring` e as da sidebar no layout raiz (`themeCss`).
+   * Fora do Tema: raio, cores extras dos gráficos (as `--chart-1..6` vêm do Tema) e as do markdown, nos dois modos.
    */
-  :root,
-  .dark {
-    --background: 260 22% 6%;
-    --foreground: 260 20% 96%;
-    --card: 260 20% 9%;
-    --card-foreground: 260 20% 96%;
-    --popover: 260 20% 10%;
-    --popover-foreground: 260 20% 96%;
-    --primary: 270 100% 50%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 260 16% 15%;
-    --secondary-foreground: 260 20% 96%;
-    --muted: 260 16% 14%;
-    --muted-foreground: 260 10% 66%;
-    --accent: 270 40% 18%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 260 16% 18%;
-    --input: 260 16% 20%;
-    --ring: 270 100% 64%;
-    --sidebar: 260 24% 5%;
-    --sidebar-foreground: 260 14% 90%;
-    --sidebar-primary: 270 100% 50%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 270 50% 16%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 260 18% 13%;
+  :root {
     --radius: 0.5rem;
-    /* Paleta dos gráficos, derivada da primária. */
-    --chart-1: #8000ff;
-    --chart-2: #b366ff;
-    --chart-3: #22d3ee;
-    --chart-4: #f472b6;
-    --chart-5: #34d399;
-    --chart-6: #fbbf24;
     /* Cores extras das linhas dos gráficos (uma cor distinta por série). */
     --chart-7: #fb923c;
     --chart-8: #60a5fa;
@@ -155,19 +123,18 @@
     /* Cores por significado das séries dos agentes. */
     --chart-positive-1: #34d399;
     --chart-positive-2: #38bdf8;
-    --chart-info-1: #8000ff;
+    --chart-info-1: var(--primary);
     --chart-info-2: #f472b6;
-    --chart-info-3: #e4e4e7;
+    --chart-info-3: var(--muted-foreground);
     --chart-negative-1: #f87171;
     --chart-negative-2: #fb923c;
     --chart-negative-3: #facc15;
-    /* Markdown: títulos lilás, negrito/marcadores âmbar, código verde, citação e ferramentas ciano. */
-    --md-heading: #b366ff;
-    --md-strong: #fbbf24;
-    --md-code: #34d399;
-    --md-quote: #22d3ee;
-    --agent-tool: #22d3ee;
-    color-scheme: dark;
+    /* Markdown: títulos na cor da marca, negrito/marcadores âmbar, código verde, citação e ferramentas ciano. */
+    --md-heading: var(--primary-text);
+    --md-strong: light-dark(#b45309, #fbbf24);
+    --md-code: light-dark(#047857, #34d399);
+    --md-quote: light-dark(#0e7490, #22d3ee);
+    --agent-tool: light-dark(#0e7490, #22d3ee);
   }
 }
 
@@ -183,7 +150,7 @@
     cursor: pointer;
   }
   ::selection {
-    background: hsl(var(--primary) / 0.45);
+    background: color-mix(in oklab, var(--primary) 45%, transparent);
   }
 }
 
@@ -195,11 +162,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--primary) / 0.35);
+  background: color-mix(in oklab, var(--primary) 35%, transparent);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--primary) / 0.55);
+  background: color-mix(in oklab, var(--primary) 55%, transparent);
 }
 ::-webkit-scrollbar-corner {
   background: transparent;

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { themeAssetUrl } from "@/lib/theme/assets"
+import { themeLogos } from "@/lib/theme/assets"
 import { authPageHref } from "@/lib/auth/callback-url"
 import { AuthFrame } from "@/features/auth/components/AuthFrame"
 import { SignUpForm } from "@/features/auth/components/SignUpForm"
@@ -15,7 +15,7 @@ export default async function SignUpPage({ searchParams }: { searchParams: Promi
     const { callbackUrl } = await searchParams
     const [status, theme] = await Promise.all([signupStatus(), getThemeState()])
     return (
-        <AuthFrame logoUrl={themeAssetUrl("logo", theme.versions)} subtitle="Crie a sua conta">
+        <AuthFrame logos={themeLogos(theme.versions)} subtitle="Crie a sua conta">
             {status.open ? (
                 <SignUpForm callbackUrl={callbackUrl ?? null} termsVersion={status.termsVersion} first={status.first} />
             ) : (

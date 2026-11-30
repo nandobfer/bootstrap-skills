@@ -1,21 +1,21 @@
 import Link from "next/link"
 import { APP_NAME } from "@/lib/app"
-import { withBasePath } from "@/lib/base-path"
+import type { ThemeLogos } from "@/lib/theme/assets"
 import { cn } from "@/lib/utils"
+import { ThemeLogo } from "@/features/theme/components/ThemeLogo"
 import { LANDING_FIXED_TEXT } from "../content"
 import { LANDING_CONTAINER } from "./landing-layout"
 
 const link = "text-sm text-muted-foreground transition-colors hover:text-foreground"
 
 /** Rodapé: marca, frase, "{app} · {ano}", termos de uso, política de privacidade e "Entrar" para quem não entrou. */
-export function LandingFooter({ signedIn, tagline, signInLabel, logoUrl }: { signedIn: boolean; tagline: string; signInLabel: string; logoUrl: string }) {
+export function LandingFooter({ signedIn, tagline, signInLabel, logos }: { signedIn: boolean; tagline: string; signInLabel: string; logos: ThemeLogos }) {
     return (
         <footer className="relative border-t border-border py-12" data-testid="landing-footer">
             <div className={cn(LANDING_CONTAINER, "flex flex-col gap-8 md:flex-row md:items-center md:justify-between")}>
                 <div className="flex flex-col gap-2">
                     <Link href="/" className="self-start">
-                        {/* eslint-disable-next-line @next/next/no-img-element -- logo do Tema (arquivo enviado ou padrão de fábrica). */}
-                        <img src={withBasePath(logoUrl)} alt={APP_NAME} className="h-6 w-auto" />
+                        <ThemeLogo logos={logos} className="h-6" />
                     </Link>
                     <p className="text-sm text-muted-foreground">{tagline}</p>
                     {/* O ano do servidor e o do navegador só divergem na virada do ano: sem aviso de hidratação. */}
