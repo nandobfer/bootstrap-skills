@@ -1,6 +1,6 @@
 ---
 name: bootstrap-nextjs
-description: Cria um app Next.js novo a partir do template desta skill (Next 16 + React 19 + TypeScript estrito, Tailwind 4 + shadcn no design do Opex, cores derivadas da primária pelo módulo Tema com modos Claro/Escuro, MongoDB/Mongoose, Auth.js v5 com e-mail+senha e Google, usuários e perfis do Perfix, auditoria, Pusher, Vitest) já ligado à central `@nandobfer/integracoes` com os módulos auth, perfix, tema, termos, landing, pusher, smtp, storage-s3, gotenberg, internal-api, crons, ia (com fx-ptax e models-dev), engramind e exa. Use quando pedirem para criar, iniciar ou fazer bootstrap de um projeto/app Next.js, ou quando o bootstrap de projeto escolher a stack Next.js.
+description: Cria um app Next.js novo a partir do template desta skill (Next.js na última versão estável + React 19 + TypeScript estrito, Tailwind 4 + shadcn no design do Opex, cores derivadas da primária pelo módulo Tema com modos Claro/Escuro, MongoDB/Mongoose, Auth.js v5 com e-mail+senha e Google, usuários e perfis do Perfix, auditoria, Pusher, Vitest) já ligado à central `@nandobfer/integracoes` com os módulos auth, perfix, tema, termos, landing, pusher, smtp, storage-s3, gotenberg, internal-api, crons, ia (com fx-ptax e models-dev), engramind e exa. Use quando pedirem para criar, iniciar ou fazer bootstrap de um projeto/app Next.js, ou quando o bootstrap de projeto escolher a stack Next.js.
 ---
 
 # Bootstrap Next.js — app novo com a central de integrações
@@ -19,7 +19,7 @@ Não use para: projetos não Next (API pura, CLI, Rust...), para mexer em app ex
 
 | Área | Conteúdo |
 |---|---|
-| Base | Next 16.4 (Turbopack no dev, `next build --webpack` no build), React 19, TS estrito, `output: "standalone"`, `basePath` opcional |
+| Base | Next.js na última versão estável (instalada no passo 3), Turbopack no dev e no build, React 19, TS estrito, `output: "standalone"`, `basePath` opcional |
 | Design | Kit do Opex: `src/components/{ui,list,motion,feedback,form-page,wizard}`, casca com rail lateral (`src/features/layout`), cores só por tokens do Tema (`globals.css` liga ao Tailwind), Framer Motion, sonner, lucide |
 | Tema | Integração **Tema** da lib (≥ 0.11): a paleta inteira sai da primária (`deriveTheme`; marca com contraste 4,5:1, neutros na matiz dela, gráficos), injetada no layout raiz (`features/theme/palette.ts`: `THEME_BRIDGE_CSS` + `themeCss`); modos **Claro/Escuro** por pessoa (cookie `tema-modo`, `ThemeModeToggle` no menu, na apresentação e nas telas de entrada; Escuro de fábrica); logo, logo para fundo claro e ícone em Storage S3 (`/api/tema/assets/{logo,logoClaro,icone}`, padrão de fábrica em `public/brand/`, `ThemeLogo`) |
 | Login | Auth.js v5, sessão JWT, `src/proxy.ts` (antigo middleware) com `PUBLIC_ROUTE_PATTERNS`; e-mail+senha (bcrypt) e Google, ligados/desligados na integração **Autenticação**; "Sair" encerra todas as sessões (`sessionVersion`) |
@@ -66,9 +66,17 @@ Confira com `grep -rn "Meu App\|meuapp" --exclude-dir=node_modules .` que nada f
 
 ```bash
 pnpm install
+pnpm add --save-exact next@latest
+pnpm add --save-dev --save-exact eslint-config-next@latest
 cp .env.example .env   # AUTH_SECRET e INTEGRATIONS_ENCRYPTION_KEY: openssl rand -base64 32
 npx tsc --noEmit && pnpm lint && npx vitest run
 ```
+
+O número do Next no `package.json` do template é só o ponto de partida: o projeto nasce na última versão estável
+(`latest`; o Next não publica uma tag `lts`), gravada **exata**. Nunca escreva `"next": "latest"` no `package.json`: a
+versão mudaria sem aviso quando o lockfile fosse refeito. Se a versão nova quebrar a validação, corrija o app; só volte
+à versão do template se não houver correção, e avise o dono. Depois disso, o `.github/dependabot.yml` do template abre
+um Pull Request a cada versão nova.
 
 Não rode `pnpm build` sem pedido. O Docker (Dockerfile, compose, banco/bucket do projeto nos serviços compartilhados)
 é da skill **bootstrap-docker**; o `AGENTS.md` e o `aicontext/` são das skills **bootstrap-agents-md** e
@@ -128,6 +136,7 @@ vez de código próprio** quando ele existir na versão instalada:
 - [ ] Template copiado sem `node_modules`, `.next` e `.env`; `git init`.
 - [ ] `src/lib/app.ts`, `package.json`, `public/brand/*` e `.env.example` com o nome do projeto; nenhum "Meu App"/"meuapp".
 - [ ] Telas novas conferidas nos modos Claro e Escuro (só tokens do Tema, nada de `hsl(var(--x))`).
+- [ ] Next na última versão estável, com número exato no `package.json`, e `.github/dependabot.yml` no projeto.
 - [ ] `pnpm install`; `npx tsc --noEmit`, `pnpm lint` e `npx vitest run` passando.
 - [ ] Nada além dos módulos listados (sem multiempresa, sem `github`/`pagamentos`, sem agentes) salvo pedido explícito.
 - [ ] Passos de primeiro acesso registrados para o dono (README/aicontext).
