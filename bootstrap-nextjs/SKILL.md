@@ -115,6 +115,24 @@ Não rode `pnpm build` sem pedido. O Docker (Dockerfile, compose, banco/bucket d
 - Componente de lib sem `"use client"` (ex.: `@nandobfer/perfix/react`) entra por um wrapper cliente
   (`AppPermissionsProvider`), nunca direto num Server Component.
 
+## Telemetria ao estender um fluxo
+
+O Opex é o piloto do SDK unificado compatível com conceitos do OpenTelemetry. A entrada independente
+de telemetria em `@nandobfer/integracoes` é futura. Confira os exports e a documentação da versão
+instalada antes de usá-la. O bootstrap não exige esse módulo. Não instale pacotes, crie adaptadores
+paralelos ou registre integrações e variáveis preventivamente.
+
+- Confira o que o app já mede. Quando adotados, reutilize o Umami existente para comportamento e
+  eventos de produto e o Prometheus compartilhado para métricas técnicas agregadas. Preserve o Pino
+  sanitizado. Documente lacunas em vez de duplicar o envio do mesmo sinal em componentes e serviços.
+- Use chaves estáveis de funcionalidade e operação, resultados de conjunto limitado e versões pelos
+  deploys no Opex. Nunca use IDs dinâmicos, rotas reais ou texto livre como labels.
+- Se houver coleta própria no navegador, amostre e agrupe eventos. Valide origem, autorização, esquema,
+  atributos, tamanho e frequência dos lotes no servidor. Exclua dados pessoais, conteúdo e credenciais.
+  Mantenha o endpoint de métricas privado e protegido; nunca exponha o Prometheus ao cliente.
+- Teste emissão única, entradas inválidas e indisponibilidade com destinos simulados, sem carga nem rede
+  real. A falha da coleta deve preservar a operação do usuário.
+
 ## Módulos novos da lib
 
 A biblioteca `@nandobfer/integracoes` continua recebendo módulos extraídos do Zaturno. **Use sempre o módulo da lib em

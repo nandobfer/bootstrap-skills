@@ -50,6 +50,10 @@ Nest/Vite/Expo), `grimfight` (jogo, aicontext plano sem índice — **não** sig
    - `use-quando-*`: regras de um contexto de desenvolvimento (API, banco, MCP, web...);
    - `use-para-*`: procedimento de uma tarefa específica (containers e deploy, tema e UI, autenticação);
    - `modules/*`: estado e contrato de um domínio/módulo.
+8. **Telemetria**: verifique o que já é medido antes de documentar fontes e lacunas. O Opex é o piloto
+   do SDK unificado compatível com conceitos do OpenTelemetry. A entrada independente de telemetria em
+   `@nandobfer/integracoes` é futura. Só documente seu uso se a versão instalada a exportar e o projeto
+   a utilizar. Não crie módulo, dependência ou infraestrutura para preencher o modelo.
 
 ## Estrutura padrão
 
@@ -171,6 +175,7 @@ Atualize esta documentação no mesmo commit quando houver:
 - Nova variável de ambiente, dependência de runtime, serviço no Compose ou mudança de porta.
 - Mudança de modelo persistido ou migração.
 - Decisão arquitetural ou troca de biblioteca.
+- Mudança de sinal, fonte, unidade, amostragem ou cobertura de telemetria.
 
 Detalhes internos sem efeito observável não são documentados. Fix que muda comportamento documentado
 atualiza a descrição para o comportamento correto (descreva o funcionamento atual, não o bug).
@@ -220,6 +225,16 @@ negócio; `src/lib`: infraestrutura compartilhada; `src/components`: UI genéric
 - {{PADRAO_DE_ERRO}}  <!-- ex.: "Rotas usam `withRoute` e `DomainError`; nunca exponha stack trace." -->
 - Logs estruturados com {{LOGGER}}; nunca `console.log`/`println!` em código de produção.
 - Nunca registre segredos, cookies, tokens, payloads pessoais ou bodies externos integrais.
+
+## Telemetria
+
+- Para cada fluxo alterado, confira se uma medição existente responde à pergunta de uso ou de saúde
+  técnica. Reaproveite a emissão e documente a cobertura ou a lacuna no módulo afetado.
+- Se houver coleta, use chaves estáveis de funcionalidade e operação. Só aceite labels de conjunto
+  limitado, sem IDs dinâmicos, URLs reais ou texto livre. Vincule versões pelos deploys quando disponíveis.
+- Limite volume e frequência, amostre sinais frequentes e preserve o fluxo se a coleta falhar. Se existir
+  endpoint de métricas, mantenha-o privado e protegido. Valide e limite lotes do navegador no servidor.
+  Teste com destinos simulados, sem carga.
 
 ## Segurança
 
@@ -493,6 +508,11 @@ a pasta (Opex: `# Recursos do servidor (`src/features/host-metrics`)`). Remova s
 ## Eventos e rotinas
 
 - {{EVENTO}} em `{{CANAL}}` com payload `{{ids e o que mudou}}`; {{ROTINA_PERIODICA}}.
+
+## Telemetria  <!-- só quando aplicável; descreva apenas as fontes confirmadas -->
+
+- {{PERGUNTA, FUNCIONALIDADE E OPERAÇÃO ESTÁVEIS}}: {{SINAL, UNIDADE, DENOMINADOR E FONTE REUTILIZADA}}.
+- {{AMBIENTE, DEPLOY, AGREGAÇÃO, AMOSTRAGEM, LIMITES, RETENÇÃO, CONSULTA AUTORIZADA E LACUNAS}}.
 
 ## Segurança e auditoria
 

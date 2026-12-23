@@ -74,6 +74,9 @@ Antes de escrever, tenha em mãos (pergunte o que faltar; não invente):
   args, no bundle do cliente, em logs ou na auditoria. `.env.example` só com placeholders.
 - **Logging estruturado** (Pino no Node, `tracing` no Rust). Nunca `console.log`/`println!`/`dbg!` em
   código de produção.
+- **Telemetria**: inclua a regra condicional do modelo abaixo. O Opex é o piloto do SDK unificado
+  compatível com conceitos do OpenTelemetry. A futura entrada independente de telemetria em
+  `@nandobfer/integracoes` só entra na stack se o projeto a adotar e a versão instalada a oferecer.
 - Mutações relevantes preservam **auditoria** quando o projeto tiver dados de usuário.
 - **Fluxo obrigatório implementar → documentar em `aicontext/` → testar**.
 - **pnpm exclusivo** em projetos JS/TS; repositório único (não virar monorepo sem pedido).
@@ -136,6 +139,10 @@ estrutura planejada como código existente.
 - Segredos nunca entram no Git, na imagem, em build args, no bundle do cliente ou em logs.
 - Mensagens para usuário, erros acionáveis e estados vazios devem estar em pt-BR.
 - Operações relevantes preservam auditoria e logging estruturado ({{Pino | tracing}}).
+- Ao alterar um fluxo, confira a medição existente e documente lacunas. Reutilize sinais sem duplicar
+  emissões. Use chaves estáveis de funcionalidade e operação, labels de baixa cardinalidade e logs
+  sanitizados. Nunca inclua IDs dinâmicos nas labels nem dados pessoais ou segredos na coleta.
+  Respeite a amostragem e os limites do projeto. Teste com destinos simulados, sem gerar carga.
 - A seção {{N}} é a stack adotada. Novas bibliotecas podem entrar quando necessárias, mas não adicione
   uma que duplique a função de outra já adotada.
 - Nunca execute comandos de build ({{comandos}}) sem solicitação explícita do usuário. Valide com

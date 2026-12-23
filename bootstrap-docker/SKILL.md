@@ -86,6 +86,24 @@ ls /home                     # um diretório por serviço compartilhado/projeto 
   (`pnpm dev`, scripts `npx tsx`) use `127.0.0.1:27017` **com** `directConnection=true`, senão o driver
   tenta resolver `mongodb` e falha.
 
+### Telemetria compartilhada (somente com adesão confirmada)
+
+O Opex é o piloto. A arquitetura prevê um Prometheus compartilhado, gerido por um ambiente do Opex.
+Confirme a disponibilidade e a autorização para o projeto. Por padrão, deixe o Compose do app sem
+essa rede e sem serviços de telemetria. Se faltar infraestrutura, informe a lacuna e prossiga com os
+recursos existentes. Não instale dependências, altere serviços ou cadastre alvos durante o bootstrap.
+
+- A rede Docker privada `prometheus-network` é externa. `http://prometheus:9090` é o endereço interno
+  do serviço para consumidores autorizados. Nunca publique a porta no host, no proxy público ou no
+  navegador. Somente os serviços autorizados participam da rede. O Prometheus coleta métricas agregadas
+  em endpoint privado e protegido do app; uma rota pública de saúde não deve expor essas métricas.
+- Referência para o **serviço compartilhado**: 1 vCPU, 1,5 GiB de RAM, coleta a cada 30 s e retenção
+  de 15 dias ou 6 GiB, o que limitar primeiro. O histórico consolidado e os diagnósticos ficam no
+  MongoDB do Opex. Nunca conecte o app ao banco do Opex para isso.
+- Reutilize o Umami existente para eventos de produto quando adotado. Preserve os logs sanitizados do
+  app. Grafana, Loki, Tempo e OpenTelemetry Collector ficam fora do bootstrap. Não gere carga para
+  validar a coleta nem torne o health check dependente desses serviços.
+
 ## Escolher e registrar a porta
 
 O arquivo `/home/used_ports` é o registro de portas do host. Formato: uma linha `PORTA -> projeto`,
